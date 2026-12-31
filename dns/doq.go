@@ -301,6 +301,9 @@ func (doq *dnsOverQUIC) openStream(ctx context.Context, conn *quic.Conn) (*quic.
 	if err == nil {
 		return stream, nil
 	}
+	if ctx.Err() != nil {
+		return nil, err
+	}
 
 	// We can get here if the old QUIC connection is not valid anymore.  We
 	// should try to re-create the connection again in this case.
